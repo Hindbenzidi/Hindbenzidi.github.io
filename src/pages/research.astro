@@ -1,0 +1,62 @@
+---
+import Layout from '../components/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+
+// Trajectory: from Hind's CV narrative (confirmed 2026-12-21). Application plans are kept off the site.
+const trajectory = [
+  { years: '2017–2020', title: 'Doctoral research, early independence', text: 'PhD at Mohammed V University (Morocco): first-principles methods combining electronic structure, lattice dynamics and thermodynamics for energy materials, with first- and corresponding-author papers such as arsenene as a 2D battery anode (PCCP 2019).' },
+  { years: '2019–2022', title: 'International experience in France', text: 'Teaching and research (ATER) at Aix-Marseille University and INSA Rennes, broadening towards quantum chemistry and semiconductor optoelectronics; hybrid-perovskite protocols and SIESTA basis-set optimisation in the H2020 DROP-IT project.' },
+  { years: '2022–2026', title: 'Scientific maturity and leadership', text: 'At ICIQ with Prof. Núria López: led the theory of an iridium-free water-electrolysis catalyst (Science 2024, co-first author, with ICFO), contributed to VO₂ phase transitions (Nature Physics 2024) and hot-electron plasmonics (Advanced Science 2026), introduced halide-perovskite modelling with UJI, and coordinated WP3 of OHPERA.' },
+  { years: '2026–', title: 'Towards an independent research line', text: 'Co-PI of RADIANT with Dr. Timm Swoboda (ICN2), connecting machine learning, Raman spectroscopy and thermal properties, and translating the results into scientific software and a web application.' },
+];
+// Expertise: confirmed against Career/01 Profile/CV/Master CV 2027 (Research and technical expertise).
+const expertise = [
+  { name: 'Density functional theory', text: 'Structure, energetics, bonding and electronic structure of solids, surfaces and 2D materials.' },
+  { name: 'Ab initio molecular dynamics', text: 'Finite-temperature dynamics of materials and interfaces.' },
+  { name: 'Phonons and thermodynamics', text: 'Vibrational properties and thermodynamic stability of polymorphs.' },
+  { name: 'Kinetic Monte Carlo', text: 'Reaction and desorption kinetics beyond static calculations.' },
+  { name: 'Excited states and spectroscopy', text: 'GW/BSE and optical properties, Raman signatures, denoising and thermometry.' },
+  { name: 'Machine-learning potentials and HPC', text: 'Machine-learned interatomic potentials, graph neural networks, and Python/AiiDA workflows on MareNostrum.' },
+];
+---
+<Layout title="Research — Hind Benzidi" description="Research directions for Hind Benzidi.">
+  <PageHead eyebrow="Research" title="Research" description="How my work has developed, and the computational methods behind it." line={false} />
+  <section class="research" aria-label="Research">
+    <div class="container">
+      <div class="rs-sec">
+        <h2 id="trajectory-heading">Scientific trajectory</h2>
+        <ol class="trajectory" aria-labelledby="trajectory-heading">
+          {[...trajectory].reverse().map((s) => (
+            <li><span class="years">{s.years}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <div class="rs-sec">
+        <h2 id="expertise-heading">Computational expertise</h2>
+        <ul class="expertise" aria-labelledby="expertise-heading">
+          {expertise.map((m) => (<li><h3>{m.name}</h3><p>{m.text}</p></li>))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  :global(.page-head + .research) { padding-bottom: var(--space-6); }
+  .rs-sec { display: grid; grid-template-columns: 11rem 1fr; gap: var(--space-4); padding: var(--space-5) 0; }
+  .rs-sec + .rs-sec { border-top: 1px solid var(--border-cool); }
+  .rs-sec:first-child { padding-top: 0; }
+  h2 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; line-height: 1.25; }
+  h3 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; }
+  p { color: var(--text-muted); margin-top: var(--space-1); line-height: var(--line-height-body); }
+  .trajectory { list-style: none; padding: 0; margin: 0; }
+  .trajectory li { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-3); padding-bottom: var(--space-4); }
+  .trajectory li:last-child { padding-bottom: 0; }
+  .years { font-family: var(--font-label); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--accent); padding-top: 0.2rem; }
+  .expertise { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4) var(--space-5); }
+  @media (max-width: 760px) {
+    .rs-sec { grid-template-columns: 1fr; gap: var(--space-3); }
+    .trajectory li { grid-template-columns: 1fr; gap: 0.2rem; }
+    .expertise { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,190 @@
+{
+  "_howto": "Edit facts here only. Use null for anything not yet verified: the page shows it as 'pending'. Link papers by DOI (they are looked up in content.ts). Never add confidential work, unpublished results or submitted proposals.",
+  "_sources": [
+    "Career/01 Profile/Application Reusable Information.md (lines 163, 175)",
+    "Career/01 Profile/CV/Master CV 2027 — Overleaf.tex (lines 40-41, 58-59, 75-77)",
+    "Career/05 Publications/Publications.md (entries 6, 12, 14)",
+    "Role lines supplied by Hind, 2026-12-21",
+    "Logos: RADIANT from Projects/RADIANT/Presentations/Logos; OHPERA official logo and website from ohpera.eu (2026-12-21).",
+    "Funding details (PIs, dates, budgets, status): confirmed by Hind 2026-12-21; private record in Career/Scientific_Knowledge/30-projects/funding-record.md."
+  ],
+  "funded": [
+    {
+      "id": "radiant",
+      "acronym": "RADIANT",
+      "name": null,
+      "featured": true,
+      "tagline": "AI-enhanced Raman thermometry and intelligent spectroscopy",
+      "role": "Co-Principal Investigator",
+      "image": "/images/directions/spectroscopy.webp",
+      "logos": [
+        {
+          "src": "/images/projects/bist.webp",
+          "alt": "BIST — Barcelona Institute of Science and Technology"
+        }
+      ],
+      "funding": "BIST Ignite, 8th edition (Seed Stage) · €20,000",
+      "period": "Feb–Sep 2026",
+      "partners": [
+        "ICIQ",
+        "ICN2"
+      ],
+      "challenge": "Reading temperature from Raman spectra quickly and reliably, using machine learning to turn spectra into quantitative measurements.",
+      "objectives": null,
+      "responsibilities": [
+        "Co-designed and co-led the project",
+        "Built the ICIQ–ICN2 partnership",
+        "Developed the machine-learning models",
+        "Implemented the scientific software and the web application"
+      ],
+      "methods": [
+        "Machine learning",
+        "Raman spectroscopy",
+        "Spectral processing"
+      ],
+      "outcomes": [
+        "RADIANT-Spectra web application",
+        "Scientific software for ML-assisted Raman thermometry"
+      ],
+      "publications": [],
+      "software": [
+        {
+          "label": "RADIANT-Spectra",
+          "url": null
+        }
+      ],
+      "website": null,
+      "mark": {
+        "src": "/images/projects/radiant-logo.webp",
+        "alt": "RADIANT logo"
+      },
+      "status": "Completed",
+      "pi": "Co-PIs: Dr. Hind Benzidi (ICIQ) and Dr. Timm Swoboda (ICN2)"
+    },
+    {
+      "id": "ohpera",
+      "acronym": "OHPERA",
+      "name": null,
+      "tagline": "Sustainable photoelectrochemical energy conversion",
+      "role": "WP3 Coordinator",
+      "image": "/images/directions/catalysis.webp",
+      "logos": [
+        {
+          "src": "/images/projects/eu-funded.webp",
+          "alt": "Funded by the European Union"
+        }
+      ],
+      "funding": "Horizon Europe · grant 101071010 · €3.23M",
+      "period": "Oct 2022 – Mar 2026",
+      "partners": [
+        "Eight partner institutions"
+      ],
+      "challenge": null,
+      "objectives": null,
+      "responsibilities": [
+        "Coordinated Work Package 3 and its deliverables",
+        "Led the atomistic modelling",
+        "Organised the consortium meeting",
+        "Integrated computational and experimental results"
+      ],
+      "methods": [
+        "DFT",
+        "Atomistic modelling"
+      ],
+      "outcomes": [
+        "Poster selected for the ICFO school"
+      ],
+      "publications": [
+        "10.1021/acs.jpcc.5c07925"
+      ],
+      "software": [],
+      "website": "https://ohpera.eu",
+      "mark": {
+        "src": "/images/projects/ohpera-logo.webp",
+        "alt": "OHPERA logo"
+      },
+      "status": "Completed",
+      "pi": "Prof. Sixto Giménez Juliá (UJI)"
+    },
+    {
+      "id": "animate",
+      "acronym": "ANIMATE",
+      "name": null,
+      "tagline": "Computational materials discovery",
+      "role": "WP2 Contributor",
+      "image": "/images/directions/ai_computational.webp",
+      "logos": [
+        {
+          "src": "/images/projects/miciu-aei-eu.webp",
+          "alt": "Ministerio de Ciencia, Innovación y Universidades, Agencia Estatal de Investigación, co-funded by the European Union"
+        }
+      ],
+      "funding": "MICIU/AEI · PID2024-157556OB-I00 · €218,750 (ICIQ budget)",
+      "period": "Sep 2025 – Aug 2028",
+      "partners": [],
+      "challenge": null,
+      "objectives": null,
+      "responsibilities": [
+        "Integration of graph neural networks and DFT for materials modelling and chemical reactivity"
+      ],
+      "methods": [
+        "DFT",
+        "Graph neural networks",
+        "Workflow automation"
+      ],
+      "outcomes": null,
+      "publications": [],
+      "software": [],
+      "website": null,
+      "status": "Ongoing",
+      "pi": "Prof. Núria López (ICIQ)"
+    }
+  ],
+  "independent": [
+    {
+      "id": "borohydride-electrolytes",
+      "kind": "Initiative",
+      "title": "A research line of my own: borohydride solid electrolytes",
+      "text": "I initiated and designed this study of closo-dodecaborates as solid-state electrolytes, ran all the DFT calculations and supervised the doctoral student who carried it with me. It was my first publication as a PhD supervisor.",
+      "publications": [
+        "10.1039/d1cp03215a"
+      ]
+    },
+    {
+      "id": "corresponding",
+      "kind": "Independence",
+      "title": "Studies I led as corresponding author",
+      "text": "Hydrogen storage in LiBH₄ and 2D anodes for metal-ion batteries.",
+      "publications": [
+        "10.1039/c9cp03230d",
+        "10.1016/j.ijhydene.2019.04.241",
+        "10.1016/j.ijhydene.2018.02.042"
+      ]
+    },
+    {
+      "id": "workflows",
+      "kind": "Method",
+      "title": "Automated first-principles workflows",
+      "text": "I started the LiBH₄ strain study and built the automated DFT + phonon workflow behind it. The approach later grew into AI-augmented workflows: Python/AiiDA automation, machine-learned potentials and graph neural networks.",
+      "publications": [
+        "10.1016/j.ijhydene.2017.06.068"
+      ]
+    },
+    {
+      "id": "hpc",
+      "kind": "Resources",
+      "title": "Competitive supercomputing time",
+      "text": "A newly granted Fast Track allocation on MareNostrum.",
+      "publications": []
+    },
+    {
+      "id": "software",
+      "kind": "Software",
+      "title": "Open research software",
+      "text": "I co-developed an algorithm for local Lewis-structure analysis at the Hückel level (2020–2024), published as open scientific software for reproducible research and computational chemistry teaching.",
+      "publications": [
+        "10.1016/b978-0-12-821978-2.00036-2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+import data from '../../data/projects.json';
+import { publications } from '../../data/content';
+
+const paper = (doi: string) => publications.find((x) => x.doi === doi);
+const short = (j: string) => j.replace('International Journal of Hydrogen Energy', 'Int. J. Hydrogen Energy')
+  .replace('Physical Chemistry Chemical Physics', 'PCCP');
+---
+<section class="pj-section pj-indep" aria-labelledby="pj-indep">
+  <div class="pj-section-head">
+    <p class="pj-kicker">02</p>
+    <h2 id="pj-indep">Independent Research &amp; Innovation</h2>
+    <p>Lines I started, led or built myself, outside any formal project role.</p>
+  </div>
+
+  <ol class="pj-index">
+    {data.independent.filter((it) => it.text || import.meta.env.DEV).map((it) => (
+      <li class={`pj-line pj-reveal ${it.metric ? 'has-metric' : ''}`}>
+        <p class="pj-kind">{it.kind}</p>
+        <div>
+          <h3>{it.title}</h3>
+          {it.metric && <p class="pj-metric"><strong>{it.metric}</strong> {it.metricLabel}</p>}
+          <p>{it.text ?? <span class="pj-pending">Details pending — public repositories to be listed.</span>}</p>
+          {it.publications.length > 0 && (
+            <p class="pj-cites">
+              {it.publications.map((d) => { const x = paper(d); return x && (
+                <a href={`https://doi.org/${d}`} target="_blank" rel="noopener" title={x.title}>
+                  {short(x.journal)} {x.year}{x.corresponding ? ' · corresponding' : ''}
+                </a>
+              ); })}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

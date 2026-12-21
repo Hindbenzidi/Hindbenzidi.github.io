@@ -1,0 +1,28 @@
+---
+import { links } from '../data/content';
+---
+<footer class="site-footer">
+  <div class="container">
+  <div class="footer-inner">
+    <p class="footer-name">Hind Benzidi</p>
+    <nav aria-label="Professional links">
+      <ul>
+        {links.map((link) => (
+          <li><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <p class="footer-note">© {new Date().getFullYear()} Hind Benzidi.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding: var(--space-5) 0 var(--space-4); border-top: 1px solid var(--border-cool); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; }
+  .footer-name { font-family: var(--font-serif); font-size: 1.1rem; color: var(--text); }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0; margin: 0; }
+  nav a { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  nav a:hover { color: var(--accent); }
+  .footer-note { margin-top: var(--space-3); font-size: 0.75rem; color: var(--text-muted); }
+</style>

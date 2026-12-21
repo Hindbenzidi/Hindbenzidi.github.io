@@ -1,0 +1,88 @@
+---
+// My Journey: places and steps, not papers (that's the Research page) and not the formal CV.
+// Facts: Career/01 Profile/Application Reusable Information.md and the dates/places in your photos.
+// `photo: null` shows a placeholder frame; `todo` shows a small "to add" note.
+const stops = [
+  {
+    when: '2020', where: 'Rabat, Morocco', title: 'A PhD in materials science',
+    text: 'Doctorate at Mohammed V University, defended in September 2020: my first years of first-principles modelling.',
+    photo: { src: '/images/places/rabat-phd-defence.webp', alt: 'Hind presenting at her PhD defence in Rabat' },
+  },
+  {
+    when: '2019–2022', where: 'Marseille & Rennes, France', title: 'Teaching and research in France',
+    text: 'Quantum chemistry at Aix-Marseille University, then hybrid-perovskite research and teaching at INSA Rennes, including hydrogen fuel-cell demonstrations at the Fête de la Science 2021.',
+    photo: { src: '/images/places/rennes-fete-de-la-science-2021.webp', alt: 'Hind at her hydrogen and renewable-energy stand, Fête de la Science 2021, INSA Rennes' },
+  },
+  {
+    when: 'Now', where: 'Tarragona, Spain', title: 'ICIQ',
+    text: 'Senior postdoctoral researcher in the Simulations in Catalysis group, by the Mediterranean.',
+    photo: { src: '/images/places/tarragona-iciq-2026.webp', alt: 'Hind at ICIQ, Tarragona' },
+  },
+  {
+    when: '2025–2026', where: 'Catalonia & Europe', title: 'Building bridges',
+    text: 'Working with ICFO, ICN2, UJI and the Barcelona Supercomputing Center, and with European partners in the OHPERA project.',
+    photo: { src: '/images/places/castelldefels-ohpera-2025.webp', alt: 'Kayaks during an OHPERA meeting at Castelldefels' },
+  },
+  {
+    when: '2025–2026', where: 'Valencia · Castelldefels · Paris', title: 'Sharing the work',
+    text: 'Talks and posters, from the MATSUS conference in Valencia to Paris.',
+    photo: { src: '/images/places/valencia-talk-2025.webp', alt: 'Hind giving a talk at MATSUS, Valencia' },
+  },
+];
+---
+<section class="jr" aria-labelledby="journey-title">
+  <div class="container">
+    <p class="jr-eyebrow">My journey</p>
+    <h2 id="journey-title">Three countries, one thread</h2>
+    <ol class="jr-line">
+      {stops.map((s, i) => (
+        <li class="jr-stop">
+          <div class="jr-photo">
+            {s.photo
+              ? <img src={s.photo.src} alt={s.photo.alt} loading="lazy" decoding="async" />
+              : <span class="jr-ph" aria-hidden="true">{s.where.split(',')[0]}</span>}
+          </div>
+          <span class="jr-dot" aria-hidden="true"></span>
+          <p class="jr-when">{s.when || '—'} <span>· {s.where}</span></p>
+          <h3>{s.title}</h3>
+          <p class="jr-text">{s.text}</p>
+          {import.meta.env.DEV && s.todo && <p class="jr-todo">To add: {s.todo}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .jr { padding: var(--space-6) 0; background: var(--surface); border-top: 1px solid var(--border-cool); border-bottom: 1px solid var(--border-cool); }
+  .jr-eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: var(--space-2); }
+  .jr h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: var(--space-5); }
+  .jr-line {
+    list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4);
+    position: relative;
+  }
+  /* the thread joining the stops, drawn through the dots */
+  .jr-line::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--jr-photo-h) + 1.1rem); height: 1px; background: var(--border-cool); }
+  .jr { --jr-photo-h: 9.5rem; }
+  .jr-photo { height: var(--jr-photo-h); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); }
+  .jr-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.92); transition: transform 0.6s; }
+  .jr-stop:hover .jr-photo img { transform: scale(1.04); }
+  .jr-ph {
+    display: flex; align-items: center; justify-content: center; height: 100%; font-family: var(--font-serif); font-size: 1.3rem;
+    color: var(--text-muted); border: 1px dashed var(--border-cool); border-radius: var(--radius);
+  }
+  .jr-dot { display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--teal); border: 2px solid var(--surface); margin: 0.75rem 0 0.9rem; position: relative; }
+  .jr-when { font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--teal); font-weight: 600; }
+  .jr-when span { color: var(--text-muted); font-weight: 400; }
+  .jr-stop h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.2rem; margin: 0.35rem 0; }
+  .jr-text { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+  .jr-todo { margin-top: var(--space-2); font-size: 0.72rem; color: var(--text-muted); border: 1px dashed var(--border-cool); padding: 0.2rem 0.5rem; display: inline-block; border-radius: var(--radius); }
+  @media (max-width: 960px) {
+    .jr-line { grid-template-columns: 1fr; gap: var(--space-4); padding-left: 1.5rem; }
+    .jr-line::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+    .jr-stop { position: relative; display: grid; grid-template-columns: 7rem 1fr; column-gap: var(--space-3); }
+    .jr-photo { grid-row: 1 / span 4; height: 7rem; }
+    .jr-dot { position: absolute; left: calc(-1.5rem - 0px); top: 0; margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .jr-photo img { transition: none; } }
+</style>

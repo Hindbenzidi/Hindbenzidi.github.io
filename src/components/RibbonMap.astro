@@ -1,0 +1,95 @@
+---
+// Ribbon research map (2026-12-21): replaces the Three.js hub-and-spoke map.
+// Data: src/data/phenomena.json · drawing and interaction: src/scripts/ribbons.ts.
+import data from '../data/phenomena.json';
+const label = (id: string) => data.fields.find((f) => f.id === id)?.label ?? id;
+const pairs: { a: string; b: string; shared: string[] }[] = [];
+data.fields.forEach((a, i) => data.fields.slice(i + 1).forEach((b) => {
+  const shared = data.phenomena.filter((p) => p.fields.includes(a.id) && p.fields.includes(b.id)).map((p) => p.label);
+  if (shared.length) pairs.push({ a: a.id, b: b.id, shared });
+}));
+---
+<section class="rb-section" id="research-map" aria-labelledby="rb-title">
+  <div class="container">
+    <header class="rb-head">
+      <p class="rb-eyebrow">Research map</p>
+      <h2 id="rb-title">What connects my research</h2>
+      <p class="rb-lede">Six fields, one set of physics. Each ribbon joins two fields that share physical phenomena; the wider it is, the more they share.</p>
+    </header>
+
+    <div class="rb" id="rb-root">
+      <div class="rb-stage">
+        <div class="rb-svg"></div>
+        <div class="rb-chips" role="group" aria-label="Themes across fields">
+          {data.themes.map((t) => <button type="button" class="rb-chip" data-theme-id={t.id} aria-pressed="false">{t.label}</button>)}
+        </div>
+      </div>
+      <aside class="rb-panel" aria-live="polite"></aside>
+    </div>
+
+    <details class="rb-static">
+      <summary>The research map as a list</summary>
+      <ul>
+        {pairs.map((p) => <li><strong>{label(p.a)} ↔ {label(p.b)}</strong>: {p.shared.join(', ')}.</li>)}
+      </ul>
+    </details>
+  </div>
+</section>
+
+<script>
+  import { initRibbons } from '../scripts/ribbons';
+  const root = document.getElementById('rb-root');
+  if (root) initRibbons(root);
+</script>
+
+<style is:global>
+  .rb-section { padding: var(--space-5) 0; border-bottom: 1px solid var(--border-cool); }
+  .rb-head { max-width: 64ch; margin-bottom: var(--space-4); }
+  .rb-eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: var(--space-2); }
+  .rb-head h2 { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 500; }
+  .rb-lede { margin-top: var(--space-3); color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
+
+  .rb { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-4); align-items: start; }
+  .rb-svg svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  .rb-rib { fill: var(--teal); fill-opacity: 0.09; stroke: var(--teal); stroke-opacity: 0.3; stroke-width: 0.6; cursor: pointer; transition: fill-opacity 0.25s, fill 0.25s, stroke-opacity 0.25s; outline: none; }
+  .rb-rib.is-on { fill: var(--accent); fill-opacity: 0.42; stroke: var(--accent); stroke-opacity: 0.7; }
+  .rb-rib.is-off { fill-opacity: 0.04; stroke-opacity: 0.06; }
+  .rb-rib:focus-visible { stroke: var(--accent); stroke-width: 2; stroke-opacity: 1; }
+  .rb-field { cursor: pointer; outline: none; transition: opacity 0.25s; }
+  .rb-field.is-off { opacity: 0.3; }
+  .rb-arc { fill: var(--teal); transition: fill 0.25s; }
+  .rb-field.is-on .rb-arc, .rb-field:focus-visible .rb-arc { fill: var(--accent); }
+  .rb-lab { font: 500 13px var(--font-serif); fill: var(--text); }
+  .rb-field:focus-visible .rb-lab { text-decoration: underline; }
+  .rb-dot { fill: var(--accent); pointer-events: none; }
+
+  .rb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: var(--space-2); }
+  .rb-chip { font: 500 0.78rem/1 var(--font-label); color: var(--text); background: transparent; border: 1px dashed var(--border-cool); border-radius: 999px; padding: 0.45rem 0.8rem; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+  .rb-chip:hover, .rb-chip[aria-pressed='true'] { border-style: solid; border-color: var(--accent); background: var(--accent); color: #fff; }
+
+  .rb-panel { border-left: 2px solid var(--border-cool); padding: 0.2rem 0 0.2rem var(--space-3); font-size: 0.9rem; max-height: 34rem; overflow: auto; }
+  .rb.has-pin .rb-panel { border-left-color: var(--accent); }
+  .rb-panel h3 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; margin: 0.15rem 0 0.4rem; }
+  .rb-k { font: 500 0.7rem var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
+  .rb-desc { color: var(--text-muted); line-height: 1.55; margin: 0 0 0.6rem; }
+  .rb-sub { font: 600 0.72rem var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 0.9rem 0 0.35rem; }
+  .rb-list, .rb-papers { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .rb-papers { gap: 0.4rem; margin-top: 0.35rem; padding-left: 0.7rem; border-left: 1px solid var(--border-cool); }
+  .rb-papers li { font-size: 0.82rem; }
+  .rb-meta { display: block; color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; }
+  .rb-panel a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 2px; }
+  .rb-go { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+
+  .rb-static { margin-top: var(--space-3); font-size: 0.85rem; color: var(--text-muted); }
+  .rb-static summary { cursor: pointer; }
+  .rb-static ul { margin-top: 0.5rem; padding-left: 1.1rem; }
+
+  @media (max-width: 860px) {
+    .rb { grid-template-columns: 1fr; }
+    .rb-panel { max-height: none; border-left: 0; border-top: 2px solid var(--border-cool); padding: var(--space-3) 0 0; }
+    .rb.has-pin .rb-panel { border-top-color: var(--accent); }
+  }
+  @media (max-width: 560px) { .rb-lab { font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .rb-rib, .rb-field, .rb-arc { transition: none; } }
+</style>

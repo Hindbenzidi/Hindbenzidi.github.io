@@ -1,0 +1,192 @@
+---
+// Beyond Science: interests + the "Places & Perspectives" map.
+// Destinations live in src/data/places.json (add more there). The interactive map is
+// src/scripts/places.ts; the list below is the no-JS / screen-reader version.
+import data from '../../data/places.json';
+
+const PLACE_TYPES = { // same labels as src/scripts/places.ts
+  lived: 'Lived & worked',
+  visit: 'Scientific visits',
+  conference: 'Conferences',
+  personal: 'Personal travel',
+} as const;
+type PlaceType = keyof typeof PLACE_TYPES;
+const places = data.places.filter((p: { draft?: boolean }) => !p.draft);
+// Indicators are counted from places.json, so they stay right as places are added.
+const CONTINENT: Record<string, string> = {
+  Morocco: 'Africa', 'United States': 'North America', Canada: 'North America',
+};
+const countries = [...new Set(places.map((p) => p.country))];
+const stats = [
+  { n: countries.length, label: 'countries' },
+  { n: new Set(places.filter((p) => !('area' in p)).map((p) => `${p.name}|${p.country}`)).size, label: 'destinations' },
+  { n: new Set(countries.map((c) => CONTINENT[c] ?? 'Europe')).size, label: 'continents' },
+];
+const byCountry = countries.map((c) => ({ c, list: places.filter((p) => p.country === c) }))
+  .sort((a, b) => b.list.length - a.list.length);
+const interests = ['Photography', 'Nature walks', 'Travel & cultures', 'Languages', 'Crochet', 'Videography', 'Learning for pleasure'];
+---
+<section class="bs container" aria-labelledby="beyond-title">
+  <div class="bs-head">
+    <div>
+      <p class="bs-eyebrow">Beyond science</p>
+      <h2 id="beyond-title">Light, places and detail</h2>
+    </div>
+    <div class="bs-intro">
+      <p>
+        Away from simulations I look for the same things I look for in materials: structure, light and the small
+        details that change everything. A camera usually comes with me.
+      </p>
+      <p>
+        Outside science, I enjoy exploring new places, walking in nature and capturing small details through
+        photography. I love discovering different cultures, learning new languages and experimenting with creative
+        activities such as crochet and videography. I enjoy learning simply for the pleasure of discovering
+        something new, whether it is related to science, technology, art or everyday life.
+      </p>
+      <ul class="bs-interests" aria-label="Interests">
+        {interests.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="pl" id="pl-root" aria-labelledby="pl-title">
+    <div class="pl-top">
+      <div>
+        <h3 id="pl-title">Places &amp; Perspectives</h3>
+        <p class="pl-sub">Exploring the world through science, culture and curiosity.</p>
+      </div>
+      <dl class="pl-stats">
+        {stats.map((s) => <div><dt>{s.label}</dt><dd>{s.n}</dd></div>)}
+      </dl>
+      <div class="pl-filters" role="group" aria-label="Show places by type">
+        {Object.entries(PLACE_TYPES).map(([k, label]) => (
+          <button type="button" class={`pl-chip is-${k}`} data-type={k} aria-pressed="true">
+            <span class="pl-swatch" aria-hidden="true"></span>{label}
+            <span class="pl-count">{places.filter((p) => p.type === k).length}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="pl-body">
+      <div class="pl-map" id="pl-map">
+        <button type="button" class="pl-reset" id="pl-reset" hidden>Show all places</button>
+        <div class="pl-regions" role="group" aria-label="Map region">
+          <button type="button" data-region="eu" aria-pressed="true">Europe &amp; Morocco</button>
+          <button type="button" data-region="us" aria-pressed="false">United States</button>
+        </div>
+        <p class="pl-credit">Map: Natural Earth</p>
+      </div>
+      <aside class="pl-card" id="pl-card" aria-live="polite">
+        <p class="pl-hint">Select a place on the map or in the list.</p>
+        <ul class="pl-list" id="pl-list">
+          {byCountry.map(({ c, list }) => (<>
+            <li class="pl-country">{c} <span>{new Set(list.filter((p) => !('area' in p)).map((p) => p.name)).size}</span></li>
+            {list.map((p) => (
+              <li class={`is-${p.type}`}>
+                <button type="button" data-place={p.id}><span class="pl-swatch" aria-hidden="true"></span>
+                  {p.name} {('listLabel' in p || p.title || p.purposes) && <span>{('listLabel' in p ? p.listLabel : null) ?? p.title ?? p.purposes?.join(' · ')}</span>}</button>
+              </li>
+            ))}
+          </>))}
+        </ul>
+      </aside>
+    </div>
+
+    <div class="pl-static">
+      {places.map((p) => (
+        <p><strong>{p.name}, {p.country}</strong> ({PLACE_TYPES[p.type as PlaceType]}{p.when ? `, ${p.when}` : ''}){p.purposes ? ` — ${p.purposes.join(', ')}` : ''}{p.text ? `: ${p.text}` : ''}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/places.ts';
+</script>
+
+<style is:global>
+  .bs { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+  .bs-head { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 5rem); margin-bottom: var(--space-5); }
+  .bs-eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: var(--space-2); }
+  .bs h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+  .bs-intro p { color: var(--text-muted); line-height: 1.7; }
+  .bs-intro p + p { margin-top: var(--space-3); }
+  .bs-interests { list-style: none; padding: 0; margin: var(--space-3) 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .bs-interests li { font-family: var(--font-label); font-size: 0.8rem; padding: 0.35rem 0.75rem; border: 1px solid var(--border-cool); border-radius: 999px; color: var(--text); }
+
+  .pl { --pl-lived: var(--teal); --pl-visit: var(--color-cobalt); --pl-conference: var(--accent); --pl-personal: var(--turquoise); }
+  .pl .is-lived { --c: var(--pl-lived); } .pl .is-visit { --c: var(--pl-visit); }
+  .pl .is-conference { --c: var(--pl-conference); } .pl .is-personal { --c: var(--pl-personal); }
+  .pl-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .pl-top h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; }
+  .pl-sub { color: var(--text-muted); margin-top: 0.25rem; }
+  .pl-stats { display: flex; gap: clamp(1.5rem, 4vw, 3rem); margin: 0; }
+  .pl-stats div { display: flex; flex-direction: column-reverse; }
+  .pl-stats dd { margin: 0; font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--teal-deep, var(--teal)); }
+  .pl-stats dt { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem; }
+  .pl-top .pl-filters { flex-basis: 100%; }
+  .pl-list .pl-country { font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); padding: var(--space-3) 0 0.2rem; display: flex; justify-content: space-between; }
+  .pl-list .pl-country:first-child { padding-top: 0; }
+  .pl-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .pl-chip {
+    font: 500 0.78rem/1 var(--font-label); color: var(--text); background: var(--surface); cursor: pointer;
+    border: 1px solid var(--border-cool); border-radius: 999px; padding: 0.45rem 0.75rem; display: inline-flex; align-items: center; gap: 0.45rem;
+  }
+  .pl-chip[aria-pressed='false'] { opacity: 0.45; }
+  .pl-count { color: var(--text-muted); font-size: 0.72rem; }
+  .pl-swatch { width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; }
+  .pl-body { display: grid; grid-template-columns: 7fr 4fr; gap: var(--space-4); align-items: stretch; }
+  .pl-map { position: relative; border: 1px solid var(--border-cool); border-radius: var(--radius); background: var(--surface); min-height: 26rem; overflow: hidden; }
+  .pl-map svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+  .pl-land { fill: var(--surface-2); stroke: var(--border-cool); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .pl-border { fill: none; stroke: var(--border-cool); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .pl-pin { cursor: pointer; }
+  .pl-pin circle { fill: var(--c); stroke: var(--bg); vector-effect: non-scaling-stroke; stroke-width: 2; transition: opacity 0.2s; }
+  .pl-pin .pl-halo { fill: var(--c); opacity: 0.18; stroke: none; }
+  .pl-pin:focus { outline: none; }
+  .pl-pin:focus-visible circle:last-of-type, .pl-pin.is-active circle:last-of-type { stroke: var(--text); stroke-width: 2.5; }
+  .pl-pin text { font-family: var(--font-label); fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-linejoin: round; pointer-events: none; }
+  .pl-pin.is-hidden { display: none; }
+  .pl-pin text { opacity: 0; transition: opacity 0.2s; }
+  .pl-pin:hover text, .pl-pin:focus-visible text, .pl-pin.is-active text { opacity: 1; }
+  .pl-reset { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2; font: 500 0.75rem/1 var(--font-label); padding: 0.45rem 0.7rem; border-radius: 999px; border: 1px solid var(--border-cool); background: var(--bg); color: var(--text); cursor: pointer; }
+  .pl-regions { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2; display: flex; border: 1px solid var(--border-cool); border-radius: 999px; background: var(--bg); overflow: hidden; }
+  .pl-regions button { font: 500 0.72rem/1 var(--font-label); padding: 0.45rem 0.75rem; border: 0; background: none; color: var(--text-muted); cursor: pointer; }
+  .pl-regions button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+  .pl-credit { position: absolute; right: 0.6rem; bottom: 0.4rem; font-size: 0.65rem; color: var(--text-muted); z-index: 2; margin: 0; }
+  .pl-card { border: 1px solid var(--border-cool); border-radius: var(--radius); padding: var(--space-3); background: var(--bg); max-height: 34rem; overflow-y: auto; }
+  .pl-hint { font-size: 0.85rem; color: var(--text-muted); margin-bottom: var(--space-2); }
+  .pl-list { list-style: none; padding: 0; margin: 0; }
+  .pl-list button { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: 0.5rem; width: 100%; padding: 0.5rem 0; border-bottom: 1px solid var(--border-cool); font-family: var(--font-label); font-size: 0.9rem; color: var(--text); }
+  .pl-pin.is-personal .pl-halo { opacity: 0.35; }
+  .pl-purposes { list-style: none; padding: 0; margin: 0.4rem 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .pl-purposes li { font-family: var(--font-label); font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--surface-2); color: var(--text); }
+  .pl-list button span:last-child:not(.pl-swatch) { color: var(--text-muted); font-size: 0.78rem; margin-left: auto; text-align: right; }
+  .pl-list button:hover, .pl-list button:focus-visible { color: var(--accent); }
+  .pl-list li.is-hidden { display: none; }
+  .pl-detail .pl-back { all: unset; cursor: pointer; font: 500 0.78rem var(--font-label); color: var(--teal); margin-bottom: var(--space-2); display: inline-block; }
+  .pl-detail .pl-meta { font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+  .pl-detail h4 { font-family: var(--font-serif); font-weight: 500; font-size: 1.4rem; margin: 0.3rem 0 0.5rem; }
+  .pl-detail p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+  .pl-photo { margin: 0 0 var(--space-2); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); aspect-ratio: 4 / 3; }
+  .pl-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pl-thumbs { display: flex; gap: 0.4rem; margin-bottom: var(--space-3); }
+  .pl-thumbs button { all: unset; cursor: pointer; width: 3.2rem; height: 3.2rem; border-radius: var(--radius); overflow: hidden; opacity: 0.55; outline-offset: 2px; }
+  .pl-thumbs button[aria-current='true'], .pl-thumbs button:hover { opacity: 1; }
+  .pl-thumbs button:focus-visible { outline: 2px solid var(--teal); }
+  .pl-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .pl-nophoto { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border-cool); border-radius: var(--radius); color: var(--text-muted); font-size: 0.85rem; margin-bottom: var(--space-3); }
+  .pl-todo { margin-top: var(--space-2); font-size: 0.75rem; border: 1px dashed var(--border-cool); padding: 0.3rem 0.5rem; border-radius: var(--radius); display: inline-block; }
+  .pl-nav { display: flex; justify-content: space-between; margin-top: var(--space-3); }
+  .pl-nav button { all: unset; cursor: pointer; font: 500 0.78rem var(--font-label); color: var(--teal); }
+  /* the static list is for no-JS and screen readers once the map is live */
+  .pl-static { margin-top: var(--space-3); font-size: 0.88rem; color: var(--text-muted); }
+  .pl-static p { margin-bottom: var(--space-2); }
+  .pl.is-live .pl-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pl:not(.is-live) .pl-body { display: none; }
+  @media (max-width: 900px) {
+    .bs-head, .pl-body { grid-template-columns: 1fr; }
+    .pl-map { min-height: 20rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pl-pin circle { transition: none; } }
+</style>

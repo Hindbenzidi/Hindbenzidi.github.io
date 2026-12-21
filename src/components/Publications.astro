@@ -1,0 +1,143 @@
+---
+import { publications } from '../data/content';
+
+interface Props {
+  limit?: number;
+  /** Only show papers from these journals (e.g. the homepage highlights). */
+  journals?: string[];
+  /** Only the featured papers (FEATURED below), in that order — the homepage highlights. */
+  featured?: boolean;
+  /** Full list (publications page): no section heading, adds the sort control. */
+  full?: boolean;
+}
+
+const { limit, journals, featured, full } = Astro.props;
+
+// Importance: 0 = featured (in the FEATURED order), 1 = Hind first (or corresponding) author,
+// 2 = the rest; groups 1 and 2 newest first. Mark corresponding authorship with
+// `corresponding: true` in content.ts.
+// FEATURED: a journal name, or a DOI for a single paper.
+const FEATURED = ['Science', 'Nature', 'Nature Physics', '10.1021/acs.jpcc.5c07925', 'Advanced Science'];
+type Pub = (typeof publications)[number];
+const featIndex = (p: Pub) => {
+  if (p.status && p.status !== 'Accepted') return 99; // accepted papers can be featured
+  const i = FEATURED.findIndex((k) => k === p.journal || k === (p as { doi?: string }).doi);
+  return i < 0 ? 99 : i;
+};
+// Under-revision papers sit right after the featured published ones.
+const rank = (p: Pub) =>
+  featIndex(p) < 99 ? 0 : p.status && p.status !== 'Accepted' ? 0.5 : p.authors.startsWith('Benzidi H.') || (p as { corresponding?: boolean }).corresponding ? 1 : 2;
+const picked = publications
+  .filter((p) => (!journals || journals.includes(p.journal)) && (!featured || featIndex(p) < 99))
+  .map((p) => ({ ...p, rank: rank(p), feat: featIndex(p) }))
+  .sort((a, b) => a.rank - b.rank || a.feat - b.feat || Number(b.year) - Number(a.year));
+const shown = limit ? picked.slice(0, limit) : picked;
+---
+<section id="publications" class="publications" aria-labelledby="publications-heading">
+  <div class="container">
+    {!full && <div class="section-head">
+      <p class="eyebrow">Publications</p>
+      <h2 id="publications-heading">Selected publications</h2>
+      <a class="pub-all" href="/publications">All publications →</a>
+    </div>}
+    <noscript><p class="pub-empty">Enable JavaScript for the publication filter.</p></noscript>
+    <div class="pub-controls" role="search">
+      <input type="search" id="pub-filter" placeholder="Filter by title, journal or author…" aria-label="Filter publications" />
+      {full && (
+        <label class="pub-sort">Order
+          <select id="pub-sort">
+            <option value="importance">By importance</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </label>
+      )}
+    </div>
+    <ol class="pub-list" id="pub-list">
+      {shown.length === 0 ? (
+        <li class="pub-empty"><p>Publication list will be populated here with verified data.</p></li>
+      ) : (
+        shown.map((pub) => (
+          <li class="pub-item" data-rank={pub.rank} data-feat={pub.feat} data-year={pub.year} data-search={`${pub.title} ${pub.journal} ${pub.authors}`.toLowerCase()}>
+            <p class="pub-title">{pub.title}</p>
+            {(pub.authors.startsWith('Benzidi H.') || pub.coFirst || pub.corresponding || pub.status) && (
+              <p class="pub-badges">
+                {pub.status && <span class="pub-badge is-status">{pub.status}</span>}
+                {pub.authors.startsWith('Benzidi H.') && <span class="pub-badge">First author</span>}
+                {pub.coFirst && <span class="pub-badge">Co-first author</span>}
+                {pub.corresponding && <span class="pub-badge is-corr">Corresponding author</span>}
+              </p>
+            )}
+            <p class="pub-meta">{pub.authors.split('Benzidi H.').map((part, i) => (i ? <><strong class="pub-me">Benzidi H.</strong>{part}</> : part))} — <em>{pub.journal}</em> ({pub.year})</p>
+            {pub.doi && <p class="pub-doi"><a href={`https://doi.org/${pub.doi}`} rel="noopener noreferrer" target="_blank">DOI: {pub.doi}</a></p>}
+          </li>
+        ))
+      )}
+    </ol>
+    <p id="pub-empty-notice" class="pub-empty-notice" hidden>No publications match your filter.</p>
+  </div>
+</section>
+
+<style>
+  .publications { padding: var(--space-5) 0; border-bottom: 1px solid var(--border-cool); }
+  .container { display: block; }
+  .eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-2); }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 600; }
+  .section-head { margin-bottom: var(--space-4); }
+  .section-head .pub-all { display: inline-block; margin-top: var(--space-2); font-size: 0.85rem; color: var(--accent); }
+  .pub-controls { margin-top: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .pub-sort { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.9rem; color: var(--text-muted); }
+  #pub-sort { padding: 0.55rem 0.7rem; border: 1px solid var(--border-cool); border-radius: var(--radius); background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 0.9rem; }
+  #pub-filter {
+    width: 100%;
+    max-width: 32rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border-cool);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+  }
+  .pub-list { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .pub-item { border-bottom: 1px solid var(--border-cool); padding-bottom: var(--space-3); }
+  .pub-title { font-family: var(--font-serif); font-size: 1.15rem; }
+  .pub-meta { color: var(--text-muted); font-size: 0.9rem; margin-top: var(--space-1); }
+  .pub-doi { font-size: 0.8rem; margin-top: var(--space-1); }
+  .pub-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+  .pub-badge { font-family: var(--font-label); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: var(--radius); background: var(--surface-2); color: var(--teal); }
+  .pub-badge.is-corr { color: var(--accent-strong); }
+  .pub-badge.is-status { color: var(--text-muted); border: 1px dashed var(--border-cool); background: none; }
+  .pub-me { color: var(--text); font-weight: 600; }
+  .pub-empty { border-bottom: 1px solid var(--border-cool); padding-bottom: var(--space-3); color: var(--text-muted); font-style: italic; }
+  .pub-empty-notice { margin-top: var(--space-3); color: var(--text-muted); font-style: italic; }
+</style>
+
+<script>
+  const input = document.getElementById('pub-filter') as HTMLInputElement | null;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#pub-list .pub-item'));
+  const notice = document.getElementById('pub-empty-notice');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    items.forEach((item) => {
+      const match = !q || item.dataset.search?.includes(q);
+      item.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    if (notice) notice.hidden = visible > 0;
+  });
+
+  // Reorder: importance (group, then newest) or by year.
+  const sort = document.getElementById('pub-sort') as HTMLSelectElement | null;
+  const list = document.getElementById('pub-list');
+  sort?.addEventListener('change', () => {
+    const y = (el: HTMLElement) => Number(el.dataset.year);
+    const by: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      importance: (a, b) => Number(a.dataset.rank) - Number(b.dataset.rank) || Number(a.dataset.feat) - Number(b.dataset.feat) || y(b) - y(a),
+      newest: (a, b) => y(b) - y(a),
+      oldest: (a, b) => y(a) - y(b),
+    };
+    [...items].sort(by[sort.value]).forEach((el) => list?.appendChild(el));
+  });
+</script>

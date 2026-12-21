@@ -1,0 +1,34 @@
+{
+  "_note": "Ribbon research map (2026-12-21). Phenomena drafted from paper titles, project descriptions and Hind's suggested connections; 'papers' are title fragments matched against src/data/content.ts; 'projects' are ids from projects.json. Edit freely: fields that share a phenomenon get a ribbon.",
+  "fields": [
+    { "id": "hydrogen-storage", "label": "Hydrogen storage", "description": "Materials that can safely hold and release hydrogen." },
+    { "id": "batteries", "label": "Batteries", "description": "Electrode and electrolyte materials that store charge and let ions move." },
+    { "id": "co2-conversion", "label": "CO₂ conversion", "description": "Catalysts that turn CO₂ into useful products." },
+    { "id": "hydrogen-production", "label": "Hydrogen production", "description": "Surfaces that split water or hydrogen iodide and evolve hydrogen." },
+    { "id": "quantum-photonic", "label": "Quantum & photonics", "description": "Materials for light, spin and quantum devices." },
+    { "id": "raman-thermometry", "label": "Raman thermometry", "description": "Reading temperature from Raman spectra, helped by machine learning." }
+  ],
+  "phenomena": [
+    { "id": "adsorption", "label": "Adsorption & binding", "description": "How strongly atoms, ions or molecules stick to a material.", "fields": ["hydrogen-storage", "batteries", "hydrogen-production", "co2-conversion"], "papers": ["Phosphorene: A promising", "Arsenene monolayer", "Water-hydroxide trapping"] },
+    { "id": "charge-transfer", "label": "Charge transfer", "description": "Electrons moving between a material and what binds to it.", "fields": ["hydrogen-storage", "batteries", "hydrogen-production", "co2-conversion"] },
+    { "id": "electrocatalysis", "label": "Electrocatalysis", "description": "Surfaces that speed up electrochemical reactions.", "fields": ["co2-conversion", "hydrogen-production"], "papers": ["In situ synthesis of deep defects", "Water-hydroxide trapping", "Spatially equalized self-healing"] },
+    { "id": "interfaces", "label": "Interfaces & surfaces", "description": "Where two materials, or a material and an electrolyte, meet.", "fields": ["co2-conversion", "hydrogen-production", "batteries"] },
+    { "id": "defects", "label": "Defects & doping", "description": "Missing or foreign atoms that change how a material behaves.", "fields": ["hydrogen-storage", "co2-conversion", "quantum-photonic", "hydrogen-production"], "papers": ["Improved thermodynamic properties of doped LiBH", "by cobalt doping", "In situ synthesis of deep defects", "Magnetic behavior of Mn-doped"] },
+    { "id": "ion-conduction", "label": "Ion conduction", "description": "Ions moving through a solid.", "fields": ["batteries"], "papers": ["closo-dodecaborates", "Arsenene monolayer"], "projects": ["borohydride-electrolytes"] },
+    { "id": "desorption", "label": "Desorption kinetics", "description": "How fast, and at what temperature, hydrogen is released.", "fields": ["hydrogen-storage"], "papers": ["Mg-intermetallic-hydrides", "strain effect on structural and dehydrogenation", "Compression effect on electronic properties"] },
+    { "id": "strain", "label": "Strain & pressure", "description": "Squeezing or stretching a lattice to tune its properties.", "fields": ["hydrogen-storage"], "papers": ["MgCoH₃ under strain", "strain effect on structural and dehydrogenation", "Compression effect on electronic properties"] },
+    { "id": "stability", "label": "Degradation & stability", "description": "How materials age, and how to keep them durable.", "fields": ["hydrogen-production", "batteries"], "papers": ["Spatially equalized self-healing", "Efficient and Stable Hydrogen Evolution"] },
+    { "id": "polarons", "label": "Polarons", "description": "Charges dressed by the lattice distortion they create.", "fields": ["batteries", "quantum-photonic"] },
+    { "id": "phase", "label": "Phase transitions", "description": "A material rearranging into a new structure.", "fields": ["hydrogen-storage", "quantum-photonic"], "papers": ["LiBH₄ polymorphs", "light-induced phase transition"] },
+    { "id": "photoexcitation", "label": "Photoexcitation", "description": "Electrons lifted to higher energy by absorbed light.", "fields": ["hydrogen-production", "quantum-photonic"], "papers": ["Efficient and Stable Hydrogen Evolution", "light-induced phase transition"], "projects": ["ohpera"] },
+    { "id": "hot-carriers", "label": "Hot carriers", "description": "Short-lived energetic electrons left after light absorption.", "fields": ["quantum-photonic", "hydrogen-production"], "papers": ["Hot Electrons in Plasmonic Control"] },
+    { "id": "magnetism", "label": "Magnetism & spin", "description": "Ordered electron spins in a material.", "fields": ["quantum-photonic"], "papers": ["Magnetic behavior of Mn-doped"] },
+    { "id": "electron-phonon", "label": "Electron–phonon coupling", "description": "Electrons exchanging energy with lattice vibrations.", "fields": ["quantum-photonic", "raman-thermometry"] },
+    { "id": "phonons", "label": "Phonons & vibrations", "description": "Atoms vibrating: the motion Raman spectra measure.", "fields": ["hydrogen-storage", "raman-thermometry"], "papers": ["Vibrational and thermodynamic properties of LiBH"], "projects": ["radiant"] },
+    { "id": "heat", "label": "Local heating & heat transport", "description": "Where heat is made, and how it flows.", "fields": ["raman-thermometry", "quantum-photonic", "batteries", "hydrogen-production"], "papers": ["Beyond Photothermal Heating"], "projects": ["radiant"] }
+  ],
+  "themes": [
+    { "id": "ai-ml", "label": "AI & machine learning", "description": "Machine learning for spectra, interatomic potentials and materials discovery.", "fields": ["raman-thermometry"], "phenomena": [], "projects": ["radiant", "animate"] },
+    { "id": "defects-interfaces", "label": "Defects & interfaces", "description": "Dopants, defects and surfaces: where materials react, store and change.", "fields": [], "phenomena": ["defects", "interfaces"], "projects": [] }
+  ]
+}

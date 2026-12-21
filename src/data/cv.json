@@ -1,0 +1,187 @@
+{
+  "_source": "Career/01 Profile/CV/Master CV 2027 — Overleaf.tex (read 2026-12-21). Public facts only: no phone, email, application material (RyC, HALO) or unpublished RADIANT figures.",
+  "headline": "Senior Postdoctoral Computational Materials Scientist",
+  "place": "ICIQ · Simulations in Catalysis · Tarragona, Spain",
+  "pdf": null,
+  "metrics": [
+    {
+      "n": "auto",
+      "label": "publications"
+    },
+    {
+      "n": "1,250+",
+      "label": "citations"
+    },
+    {
+      "n": "12",
+      "label": "h-index"
+    },
+    {
+      "n": "470+",
+      "label": "hours of university teaching"
+    }
+  ],
+  "metricsNote": "Citations and h-index from Google Scholar, December 2026.",
+  "experience": [
+    {
+      "when": "2022 – present",
+      "role": "Senior Postdoctoral Researcher",
+      "where": "ICIQ, Tarragona, Spain",
+      "unit": "Simulations in Catalysis, Prof. Núria López",
+      "points": [
+        "Lead computational work on catalysis, photoelectrochemical materials, defect chemistry, Raman analysis and AI-assisted materials discovery.",
+        "Co-PI and computational/software lead of RADIANT with ICN2.",
+        "WP3 Coordinator of the Horizon Europe project OHPERA; contributor to ANIMATE.",
+        "Theory–experiment integration, HPC proposals, FAIR data deposition and reproducible workflows."
+      ]
+    },
+    {
+      "when": "2020 – 2022",
+      "role": "Postdoctoral Researcher and Teaching Fellow",
+      "where": "INSA Rennes, France",
+      "unit": "Institut FOTON–OHM",
+      "points": [
+        "First-principles modelling of hybrid perovskites, optoelectronic properties and excited states.",
+        "384 hours of teaching in physics, electronics, materials physics and computational modelling."
+      ]
+    },
+    {
+      "when": "2019 – 2020",
+      "role": "Researcher and Teaching Assistant",
+      "where": "Aix-Marseille University, France",
+      "unit": "ISM2–CTOM",
+      "points": [
+        "Quantum chemistry and computational chemistry; 86 hours of teaching."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "when": "2020",
+      "role": "Ph.D. in Materials Science",
+      "where": "Mohammed V University, Rabat, Morocco",
+      "unit": "Thesis: Computational design of borohydride-based materials for hydrogen storage"
+    },
+    {
+      "when": "2015",
+      "role": "M.Sc. in Computational Physics",
+      "where": "Mohammed V University, Rabat, Morocco"
+    }
+  ],
+  "projects": [
+    {
+      "name": "RADIANT",
+      "detail": "BIST Ignite, 8th edition (Seed Stage) · Feb–Sep 2026 · with Dr. T. Swoboda (ICN2)",
+      "role": "Co-PI"
+    },
+    {
+      "name": "RES Fast-Track",
+      "detail": "MareNostrum 5 · Spanish Supercomputing Network (RES) · Barcelona Supercomputing Center (BSC-CNS) · 2026",
+      "highlight": true,
+      "note": "“First-Principles Raman Simulations for Proof-of-Concept Validation”: a competitive allocation supporting first-principles Raman simulations and the scientific validation of RADIANT."
+    },
+    {
+      "name": "OHPERA",
+      "detail": "Horizon Europe 101071010 · Oct 2022 – Mar 2026 · €3.23M, eight partners",
+      "role": "WP3 Coordinator"
+    },
+    {
+      "name": "ANIMATE",
+      "detail": "MICIU/AEI PID2024-157556OB-I00 · Sep 2025 – Aug 2028 · PI Prof. N. López",
+      "role": "Postdoctoral researcher"
+    },
+    {
+      "name": "DROP-IT",
+      "detail": "Horizon 2020 862656 · Nov 2019 – Apr 2023 · PI Prof. J. P. Martínez-Pastor (University of Valencia)",
+      "role": "Collaborating researcher"
+    },
+    {
+      "name": "Doctoral project",
+      "detail": "CNRST Morocco · Sep 2017 – Sep 2020 · supervisor Prof. A. Benyoussef",
+      "role": "Doctoral researcher"
+    },
+    {
+      "name": "MareNostrum",
+      "detail": "Four competitive allocations · 20M+ CPU core-hours",
+      "role": "Applicant"
+    }
+  ],
+  "expertise": [
+    {
+      "area": "Materials and physics",
+      "items": "Catalysis, OER/HER, CO₂ conversion, hydrogen storage, 2D materials, perovskites, transition-metal oxides, defects, surfaces, polarons, charge transport"
+    },
+    {
+      "area": "Modelling",
+      "items": "DFT, DFT+U, hybrid functionals, AIMD, phonons, thermodynamics, GW/BSE, optical properties, adsorption and reaction energetics"
+    },
+    {
+      "area": "AI and data",
+      "items": "Graph neural networks, machine-learned interatomic potentials, Raman denoising and thermometry, active learning, spectral analysis, physics-informed ML"
+    },
+    {
+      "area": "Software and HPC",
+      "items": "Python, AiiDA, workflow automation, VASP, SIESTA, Quantum ESPRESSO, Yambo, Git/GitHub, FAIR data, Linux, MareNostrum"
+    }
+  ],
+  "service": [
+    "Supervision and mentoring of Master and visiting students",
+    "Supervised engineering research projects",
+    "Mentored a doctoral student to a first-author PCCP paper",
+    "Presented at 25+ conferences",
+    "Doctoral thesis jury member",
+    "20+ peer reviews",
+    "FAIR data deposition in ioChem-BD",
+    "Scientific software and workflows shared on GitHub"
+  ],
+  "selectedDois": [
+    "10.1126/science.adk9849",
+    "10.1038/s41567-024-02474-4",
+    "10.1021/acs.jpcc.5c07925",
+    "10.1039/c9cp03230d"
+  ],
+  "transfer": [
+    {
+      "when": "2026",
+      "title": "RADIANT v1.0 — scientific software",
+      "where": "With T. Swoboda · ICIQ–ICN2",
+      "text": "Machine-learning software for Raman denoising and thermometry, validated on carbon-nanotube films.",
+      "role": "Co-PI and software developer"
+    },
+    {
+      "when": "2026",
+      "title": "RADIANT-Spectra — scientific web application",
+      "text": "A web platform for automated Raman spectral analysis and temperature mapping, built for accessibility, reproducibility and adoption by academic and industrial users.",
+      "role": "Developer"
+    },
+    {
+      "when": "2022–2026",
+      "title": "Industrial knowledge transfer — OHPERA",
+      "text": "As WP3 coordinator, provided atomistic insights supporting experimental materials and device development. Invited speaker at the OHPERA Final Clustering Workshop (València, February 2026), sharing results with industrial stakeholders and policymakers.",
+      "role": "WP3 Coordinator"
+    },
+    {
+      "when": "2020–2024",
+      "title": "Open-source scientific software",
+      "text": "Co-developed an algorithm for local Lewis-structure analysis at the Hückel level, published in Comprehensive Computational Chemistry (Elsevier, 2024), supporting reproducible research and computational chemistry education.",
+      "doi": "10.1016/b978-0-12-821978-2.00036-2"
+    },
+    {
+      "when": "2024",
+      "title": "“From Science to Business”",
+      "where": "ESADE Business School",
+      "text": "Training in research commercialisation, intellectual property management, technology transfer and industry partnerships."
+    },
+    {
+      "when": "2021 – present",
+      "title": "EIC Green Hydrogen Portfolio",
+      "text": "Young Scientist member, contributing to interdisciplinary exchange within the European hydrogen innovation ecosystem."
+    },
+    {
+      "when": "2021",
+      "title": "Public engagement — Fête de la Science",
+      "where": "INSA Rennes, France",
+      "text": "Led interactive demonstrations on hydrogen fuel cells and energy for more than 200 participants of all ages and backgrounds."
+    }
+  ]
+}

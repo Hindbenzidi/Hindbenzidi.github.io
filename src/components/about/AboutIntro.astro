@@ -1,0 +1,66 @@
+---
+// About Me: portrait + short first-person biography.
+// Every factual line comes from Career/01 Profile/Application Reusable Information.md
+// (role, methods, countries, institutions). The curiosity paragraph is Hind's own text (2026-12-21).
+import { links } from '../../data/content';
+---
+<section class="ab-intro container" aria-labelledby="about-me">
+  <figure class="ab-portrait">
+    <img src="/images/hind-benzidi.webp" alt="Hind Benzidi" width="640" height="800" decoding="async" />
+    <figcaption>Barcelona, December 2026</figcaption>
+  </figure>
+
+  <div class="ab-text">
+    <p class="ab-eyebrow">About me</p>
+    <h1 id="about-me">Curious about what happens inside materials, one atom at a time.</h1>
+    <p class="ab-lead">
+      I'm Hind Benzidi, a computational materials scientist. I use quantum-mechanical simulations,
+      spectroscopy and machine learning to understand materials for energy and quantum technologies.
+    </p>
+    <p>
+      My path has crossed three countries: a PhD in Rabat, teaching and research in Marseille and Rennes, and research at
+      ICIQ in Tarragona. Along the way I learned to work between theory and experiment, across disciplines and
+      languages, often side by side with experimental colleagues.
+    </p>
+    <p>
+      I am naturally curious, both in science and in life. Whether I am exploring the behaviour of materials at
+      the atomic scale, discovering a new place, or learning a new skill, I enjoy understanding things, making
+      connections and challenging myself to go beyond what I already know.
+    </p>
+    <p>
+      In my work, I try to turn that curiosity into something useful: methods, tools and ideas that help
+      others find better materials faster.
+    </p>
+
+    <nav class="ab-links" aria-label="Professional profiles">
+      {links.map((l) => <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+      <a class="ab-cv" href="/cv">CV →</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .ab-intro {
+    display: grid; grid-template-columns: minmax(14rem, 5fr) 7fr; gap: clamp(2rem, 6vw, 5rem);
+    align-items: center; padding-top: var(--space-6); padding-bottom: var(--space-6);
+  }
+  .ab-portrait { margin: 0; position: relative; }
+  .ab-portrait img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius);
+    box-shadow: 18px 18px 0 var(--surface-2);
+  }
+  .ab-portrait figcaption { margin-top: var(--space-3); font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--text-muted); }
+  .ab-eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: var(--space-3); }
+  .ab-text h1 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: var(--line-height-heading); margin-bottom: var(--space-4); }
+  .ab-lead { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.5; color: var(--text); }
+  .ab-text p { color: var(--text-muted); line-height: 1.7; margin-bottom: var(--space-3); max-width: 38rem; }
+  .ab-text .ab-lead { color: var(--text); }
+  .ab-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); font-family: var(--font-label); font-size: 0.85rem; }
+  .ab-links a { color: var(--text-muted); border-bottom: 1px solid transparent; }
+  .ab-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .ab-links .ab-cv { color: var(--teal); font-weight: 600; }
+  @media (max-width: 820px) {
+    .ab-intro { grid-template-columns: 1fr; padding-top: var(--space-5); }
+    .ab-portrait { max-width: 20rem; }
+  }
+</style>

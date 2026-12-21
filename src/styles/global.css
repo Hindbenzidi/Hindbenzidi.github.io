@@ -1,0 +1,56 @@
+@import './tokens.css';
+
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: var(--line-height-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  color: var(--text);
+  margin: 0;
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover, a:focus-visible { text-decoration: underline; }
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+main.container { display: block; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Dark theme helper */
+.theme-toggle { position: relative; }
+
+/* Responsive safety — media never wider than its box.
+   Do not add overflow-x: hidden here; it hides layout bugs instead of fixing them. */
+img, svg { max-width: 100%; }
+
+/* Images with a dark-theme twin (<name>-dark.webp): only the one for the current theme is shown and loaded. */
+.img-dark { display: none !important; }
+:root[data-theme='dark'] .img-light { display: none !important; }
+:root[data-theme='dark'] .img-dark { display: block !important; }

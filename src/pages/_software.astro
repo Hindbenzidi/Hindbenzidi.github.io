@@ -1,0 +1,18 @@
+---
+import Layout from '../components/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import PlaceholderNote from '../components/PlaceholderNote.astro';
+---
+<Layout title="Software — Hind Benzidi" description="Software and code for Hind Benzidi.">
+  <PageHead eyebrow="Software" title="Software" description="Code, notebooks and tools produced in the context of research." />
+  <section class="container software-page">
+    <PlaceholderNote
+      what="Software and tools will be listed here once verified against CONTENT.md and the resource registry."
+      note="Only verified, public-safe entries will be shown." />
+  </section>
+</Layout>
+
+<style>
+  .software-page { padding-top: var(--space-5); padding-bottom: var(--space-6); }
+  .software-page > .placeholder-note { max-width: 56ch; }
+</style>

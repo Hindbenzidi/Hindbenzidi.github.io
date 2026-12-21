@@ -1,0 +1,166 @@
+---
+import Layout from '../components/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import cv from '../data/cv.json';
+import { publications } from '../data/content';
+
+// Same list as the Publications page: published or accepted, conference abstracts excluded.
+const pubCount = publications.filter((p) => (!p.status || p.status === 'Accepted') && !/abstract/i.test(p.journal)).length;
+const selected = cv.selectedDois
+  .map((d) => publications.find((p) => p.doi === d))
+  .filter((p) => p !== undefined);
+---
+<Layout title="CV — Hind Benzidi" description="Curriculum vitae of Hind Benzidi, computational materials scientist.">
+  <PageHead eyebrow="CV" title="Curriculum Vitae" description={`${cv.headline} — ${cv.place}`} />
+
+  <div class="container cv">
+    <div class="cv-actions">
+      {cv.pdf
+        ? <a class="cv-btn" href={cv.pdf} download>Download PDF ↓</a>
+        : import.meta.env.DEV && <span class="cv-pending">PDF version pending</span>}
+    </div>
+
+    <dl class="cv-metrics">
+      {cv.metrics.map((m) => <div><dd>{m.n === 'auto' ? pubCount : m.n}</dd><dt>{m.label}</dt></div>)}
+    </dl>
+    <p class="cv-note">{cv.metricsNote}</p>
+
+    <section class="cv-sec">
+      <h2>Experience</h2>
+      <ol class="cv-time">
+        {cv.experience.map((e) => (
+          <li>
+            <p class="cv-when">{e.when}</p>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="cv-where">{e.where} · {e.unit}</p>
+              <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec">
+      <h2>Education</h2>
+      <ol class="cv-time">
+        {cv.education.map((e) => (
+          <li>
+            <p class="cv-when">{e.when}</p>
+            <div><h3>{e.role}</h3><p class="cv-where">{e.where}</p>{e.unit && <p class="cv-sub">{e.unit}</p>}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec">
+      <h2>Projects and funding</h2>
+      <ul class="cv-rows">
+        {cv.projects.map((p) => (
+          <li class={'highlight' in p && p.highlight ? 'is-highlight' : undefined}>
+            <strong>{p.name}</strong><span>{p.detail}</span>{'role' in p && <em>{p.role}</em>}
+            {'note' in p && p.note && <small>{p.note}</small>}
+          </li>
+        ))}
+      </ul>
+      <a class="cv-more" href="/projects">Project details →</a>
+    </section>
+
+    <section class="cv-sec">
+      <h2>Knowledge transfer and innovation</h2>
+      <ol class="cv-time">
+        {cv.transfer.map((t) => (
+          <li>
+            <p class="cv-when">{t.when}</p>
+            <div>
+              <h3>{t.title}</h3>
+              {('where' in t || 'role' in t) && (
+                <p class="cv-where">{['where' in t ? t.where : null, 'role' in t ? `Role: ${t.role}` : null].filter(Boolean).join(' · ')}</p>
+              )}
+              <p class="cv-sub-text">{t.text}{'doi' in t && <> <a href={`https://doi.org/${t.doi}`} target="_blank" rel="noopener">DOI ↗</a></>}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec">
+      <h2>Expertise</h2>
+      <dl class="cv-skills">
+        {cv.expertise.map((x) => <div><dt>{x.area}</dt><dd>{x.items}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="cv-sec">
+      <h2>Selected publications</h2>
+      <ol class="cv-pubs">
+        {selected.map((p) => (
+          <li>
+            <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">{p.title}</a>
+            <span>{p.journal}, {p.year}{p.coFirst ? ' · co-first author' : ''}{p.corresponding ? ' · first & corresponding author' : ''}</span>
+          </li>
+        ))}
+      </ol>
+      <a class="cv-more" href="/publications">All publications →</a>
+    </section>
+
+    <section class="cv-sec">
+      <h2>Mentoring and service</h2>
+      <ul class="cv-tags">{cv.service.map((s) => <li>{s}</li>)}</ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .cv { padding-top: var(--space-4); padding-bottom: var(--space-6); }
+  .cv-actions { display: flex; justify-content: flex-end; }
+  .cv-pending { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+  .cv-btn { font-size: 0.85rem; font-weight: 500; color: var(--accent); }
+  .cv-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin: var(--space-3) 0 0; padding: var(--space-4) 0; border-top: 1px solid var(--border-cool); border-bottom: 1px solid var(--border-cool); }
+  .cv-metrics div { display: flex; flex-direction: column; }
+  .cv-metrics dd { margin: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 3.5vw, 2.5rem); line-height: 1; color: var(--teal-deep, var(--teal)); }
+  .cv-metrics dt { margin-top: 0.4rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .cv-note { font-size: 0.75rem; color: var(--text-muted); margin-top: var(--space-1); }
+
+  .cv-sec { display: grid; grid-template-columns: 11rem 1fr; gap: var(--space-4); padding: var(--space-5) 0; border-bottom: 1px solid var(--border-cool); }
+  .cv-sec > h2 { font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; }
+  .cv-sec > :not(h2) { grid-column: 2; }
+  .cv-time { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .cv-time > li { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-3); }
+  .cv-when { font-family: var(--font-label); font-size: 0.8rem; color: var(--accent); padding-top: 0.2rem; }
+  .cv-time h3 { font-size: 1.05rem; font-weight: 600; }
+  .cv-where { color: var(--text-muted); font-size: 0.9rem; }
+  .cv-sub { font-size: 0.88rem; font-style: italic; color: var(--text-muted); margin-top: 0.2rem; }
+  .cv-sub-text { margin-top: var(--space-1); font-size: 0.93rem; line-height: 1.6; }
+  .cv-sub-text a { color: var(--accent); font-size: 0.85rem; }
+  .cv-time ul { margin: var(--space-2) 0 0; padding-left: 1.1em; line-height: 1.6; font-size: 0.93rem; }
+
+  .cv-rows { list-style: none; margin: 0; padding: 0; }
+  .cv-rows li { display: grid; grid-template-columns: 8rem 1fr auto; gap: var(--space-3); padding: 0.55rem 0; font-size: 0.92rem; }
+  .cv-rows span { color: var(--text-muted); }
+  .cv-rows em { font-style: normal; color: var(--accent); font-size: 0.85rem; }
+  .cv-rows small { grid-column: 2 / -1; color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+  .cv-rows li.is-highlight { border-left: 2px solid var(--accent); padding-left: var(--space-2); background: var(--surface); }
+  .cv-more { display: inline-block; margin-top: var(--space-3); font-size: 0.85rem; color: var(--accent); }
+
+  .cv-skills { margin: 0; display: grid; gap: var(--space-3); }
+  .cv-skills dt { font-weight: 600; font-size: 0.92rem; }
+  .cv-skills dd { margin: 0.2rem 0 0; color: var(--text-muted); line-height: 1.6; font-size: 0.92rem; }
+
+  .cv-pubs { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); line-height: 1.5; }
+  .cv-pubs a { color: var(--text); }
+  .cv-pubs a:hover { color: var(--accent); }
+  .cv-pubs span { display: block; font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+  .cv-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .cv-tags li { font-size: 0.85rem; padding: 0.3rem 0.75rem; border: 1px solid var(--border-cool); border-radius: 999px; }
+
+  @media (max-width: 760px) {
+    .cv-metrics { grid-template-columns: repeat(2, 1fr); }
+    .cv-sec { grid-template-columns: 1fr; gap: var(--space-3); }
+    .cv-sec > :not(h2) { grid-column: 1; }
+    .cv-time > li { grid-template-columns: 1fr; gap: 0.2rem; }
+    .cv-rows li { grid-template-columns: 1fr; gap: 0.1rem; }
+    .cv-rows small { grid-column: 1; }
+  }
+</style>

@@ -1,0 +1,1039 @@
+{
+  "_howto": "One object per destination. type: lived | visit | conference | personal. lat/lng: the city centre (never a home address). photos: files in public/images/places/ made with tools/prepare_photo.py (strips GPS). Set \"draft\": true to keep an entry off the site. Copy _template to add one. Personal-travel entries may omit title/text. \"area\": \"City\" counts a pin under that city in the destination total. purposes: confirmed visit purposes, shown on the card; type (colour/filter) follows them: residence/employment/education = lived, conference = conference, other professional = visit, else personal. listLabel: optional short text shown next to the place in the list (overrides title/purposes there).",
+  "_template": {
+    "id": "city-year",
+    "name": "City",
+    "country": "Country",
+    "lat": 0,
+    "lng": 0,
+    "type": "personal",
+    "when": "2027",
+    "title": "One short line",
+    "text": "Two or three sentences in your own words.",
+    "photos": [
+      {
+        "src": "/images/places/city-year.webp",
+        "alt": "What the photo shows"
+      }
+    ],
+    "draft": true
+  },
+  "places": [
+    {
+      "id": "rabat",
+      "name": "Rabat",
+      "country": "Morocco",
+      "lat": 34.02,
+      "lng": -6.83,
+      "type": "lived",
+      "when": "until 2020",
+      "title": "Where it started",
+      "text": "PhD in materials science at Mohammed V University, defended in September 2020.",
+      "photos": [
+        {
+          "src": "/images/places/rabat-phd-defence.webp",
+          "alt": "Hind presenting at her PhD defence in Rabat"
+        }
+      ],
+      "missing": "Add a personal line about Rabat.",
+      "purposes": [
+        "Education",
+        "Academic research",
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "country": "France",
+      "lat": 43.3,
+      "lng": 5.37,
+      "type": "lived",
+      "when": "2019–2020",
+      "title": "Teaching at Aix-Marseille University",
+      "text": "Teaching physics, chemistry and computational modelling at Aix-Marseille University.",
+      "photos": [],
+      "missing": "Add dates, a photo and a personal line about Marseille.",
+      "purposes": [
+        "Employment",
+        "Residence",
+        "Research collaboration"
+      ]
+    },
+    {
+      "id": "rennes",
+      "name": "Rennes",
+      "country": "France",
+      "lat": 48.11,
+      "lng": -1.68,
+      "type": "lived",
+      "when": "2020–2022",
+      "title": "Postdoc at INSA Rennes",
+      "text": "Postdoctoral researcher and teaching fellow at INSA Rennes (Institut FOTON), modelling hybrid perovskites and teaching physics and computational modelling. At the Fête de la Science 2021, I led interactive demonstrations on hydrogen fuel cells and renewable energy for more than 200 visitors of all ages and backgrounds.",
+      "photos": [
+        {
+          "src": "/images/places/rennes-fete-de-la-science-2021.webp",
+          "alt": "Hind at her hydrogen and renewable-energy stand, Fête de la Science 2021, INSA Rennes"
+        }
+      ],
+      "missing": "Add a personal line about Rennes.",
+      "purposes": [
+        "Research stay",
+        "Teaching",
+        "Science outreach"
+      ]
+    },
+    {
+      "id": "tarragona",
+      "name": "Tarragona",
+      "country": "Spain",
+      "lat": 41.12,
+      "lng": 1.25,
+      "type": "lived",
+      "when": "now",
+      "title": "Home base: ICIQ",
+      "text": "Senior postdoctoral researcher at ICIQ, in the Simulations in Catalysis group, a Mediterranean city between sea and Roman stone.",
+      "photos": [
+        {
+          "src": "/images/places/tarragona-iciq-2026.webp",
+          "alt": "Hind at the ICIQ building in Tarragona"
+        },
+        {
+          "src": "/images/places/tarragona-2026.webp",
+          "alt": "Hind at ICIQ, Tarragona"
+        }
+      ],
+      "purposes": [
+        "Employment",
+        "Research collaboration",
+        "Residence"
+      ]
+    },
+    {
+      "id": "castelldefels",
+      "name": "Castelldefels",
+      "country": "Spain",
+      "lat": 41.28,
+      "lng": 1.98,
+      "type": "visit",
+      "when": "2025–2026",
+      "title": "ICFO: the OHPERA project and talks",
+      "text": "Visits to ICFO, the Institute of Photonic Sciences: an OHPERA project meeting in July 2025 and talks in June–July 2026.",
+      "photos": [
+        {
+          "src": "/images/places/castelldefels-ohpera-2025.webp",
+          "alt": "Kayaks on the water during the OHPERA meeting at Castelldefels"
+        },
+        {
+          "src": "/images/places/castelldefels-lake-2025.webp",
+          "alt": "Kayaks lined up by the lake, Castelldefels"
+        },
+        {
+          "src": "/images/places/castelldefels-talk-2026.webp",
+          "alt": "A talk in the ICFO auditorium"
+        }
+      ]
+    },
+    {
+      "id": "bellaterra",
+      "name": "Bellaterra",
+      "country": "Spain",
+      "lat": 41.5,
+      "lng": 2.1,
+      "type": "visit",
+      "when": "July 2026",
+      "title": "ICN2",
+      "text": "A visit to ICN2, the Catalan Institute of Nanoscience and Nanotechnology, on the UAB campus.",
+      "photos": [
+        {
+          "src": "/images/places/bellaterra-icn2-2026.webp",
+          "alt": "The ICN2 building"
+        },
+        {
+          "src": "/images/places/bellaterra-lab-2026.webp",
+          "alt": "A laboratory at ICN2"
+        }
+      ]
+    },
+    {
+      "id": "valencia",
+      "name": "Valencia",
+      "country": "Spain",
+      "lat": 39.47,
+      "lng": -0.38,
+      "type": "conference",
+      "when": "2025–2026",
+      "title": "MATSUS conference and OHPERA meeting",
+      "text": "Presenting my work at the MATSUS conference (October 2025), and an OHPERA project meeting with European partners (February 2026).",
+      "photos": [
+        {
+          "src": "/images/places/valencia-matsus-2025.webp",
+          "alt": "Hind in front of the MATSUS backdrop"
+        },
+        {
+          "src": "/images/places/valencia-talk-2025.webp",
+          "alt": "Hind giving a talk at MATSUS"
+        },
+        {
+          "src": "/images/places/valencia-ohpera-2026.webp",
+          "alt": "Slides on a laptop during the OHPERA meeting"
+        }
+      ],
+      "purposes": [
+        "Project meetings",
+        "Research collaboration",
+        "Conferences",
+        "Working group meetings",
+        "Research stays",
+        "Workshops",
+        "Invited talks"
+      ],
+      "listLabel": "OHPERA meeting · Conference"
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "France",
+      "lat": 48.86,
+      "lng": 2.35,
+      "type": "conference",
+      "when": "November 2026",
+      "title": "Poster presentation",
+      "text": "Presenting a poster in Paris.",
+      "photos": [
+        {
+          "src": "/images/places/paris-poster-2026.webp",
+          "alt": "Hind's scientific poster"
+        }
+      ],
+      "missing": "Add the name of the conference.",
+      "purposes": [
+        "Project meeting",
+        "Conference",
+        "Working group meeting",
+        "Research stay"
+      ]
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "country": "Spain",
+      "lat": 41.39,
+      "lng": 2.17,
+      "type": "conference",
+      "when": "December 2026",
+      "title": "Christmas lights",
+      "text": "Walking under the Christmas lights in Barcelona.",
+      "photos": [
+        {
+          "src": "/images/places/barcelona-2026.webp",
+          "alt": "Hind under the Christmas lights in Barcelona"
+        }
+      ],
+      "purposes": [
+        "Research collaboration",
+        "Conferences",
+        "Working group meetings",
+        "Invited talks",
+        "Workshops",
+        "Project meetings",
+        "Personal travel"
+      ],
+      "listLabel": "Invited talk"
+    },
+    {
+      "id": "essaouira",
+      "name": "Essaouira",
+      "country": "Morocco",
+      "lat": 31.51,
+      "lng": -9.77,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conference",
+        "Working group meeting"
+      ]
+    },
+    {
+      "id": "agadir",
+      "name": "Agadir",
+      "country": "Morocco",
+      "lat": 30.43,
+      "lng": -9.6,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conference",
+        "Project meeting"
+      ]
+    },
+    {
+      "id": "marrakech",
+      "name": "Marrakech",
+      "country": "Morocco",
+      "lat": 31.63,
+      "lng": -8.01,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conference",
+        "Project meeting"
+      ]
+    },
+    {
+      "id": "tangier",
+      "name": "Tangier",
+      "country": "Morocco",
+      "lat": 35.76,
+      "lng": -5.83,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conference",
+        "Project meeting"
+      ]
+    },
+    {
+      "id": "fes",
+      "name": "Fes",
+      "country": "Morocco",
+      "lat": 34.03,
+      "lng": -5.0,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conference",
+        "Project meeting"
+      ]
+    },
+    {
+      "id": "chefchaouen",
+      "name": "Chefchaouen",
+      "country": "Morocco",
+      "lat": 35.17,
+      "lng": -5.27,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "tetouan",
+      "name": "Tetouan",
+      "country": "Morocco",
+      "lat": 35.57,
+      "lng": -5.37,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "ifrane",
+      "name": "Ifrane",
+      "country": "Morocco",
+      "lat": 33.53,
+      "lng": -5.11,
+      "type": "visit",
+      "photos": [],
+      "purposes": [
+        "Workshop",
+        "Training",
+        "Research collaboration",
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "meknes",
+      "name": "Meknes",
+      "country": "Morocco",
+      "lat": 33.9,
+      "lng": -5.55,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "casablanca",
+      "name": "Casablanca",
+      "country": "Morocco",
+      "lat": 33.57,
+      "lng": -7.59,
+      "type": "visit",
+      "photos": [],
+      "purposes": [
+        "Working group meeting",
+        "Research collaboration"
+      ]
+    },
+    {
+      "id": "kenitra",
+      "name": "Kenitra",
+      "country": "Morocco",
+      "lat": 34.26,
+      "lng": -6.58,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "strasbourg",
+      "name": "Strasbourg",
+      "country": "France",
+      "lat": 48.57,
+      "lng": 7.75,
+      "type": "visit",
+      "photos": [],
+      "purposes": [
+        "Project meeting"
+      ]
+    },
+    {
+      "id": "montpellier",
+      "name": "Montpellier",
+      "country": "France",
+      "lat": 43.61,
+      "lng": 3.88,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "nice",
+      "name": "Nice",
+      "country": "France",
+      "lat": 43.7,
+      "lng": 7.27,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "aix-en-provence",
+      "name": "Aix-en-Provence",
+      "country": "France",
+      "lat": 43.53,
+      "lng": 5.45,
+      "type": "visit",
+      "photos": [],
+      "purposes": [
+        "Research stay"
+      ]
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "country": "France",
+      "lat": 45.76,
+      "lng": 4.84,
+      "type": "visit",
+      "photos": [],
+      "purposes": [
+        "Project meeting"
+      ]
+    },
+    {
+      "id": "arles",
+      "name": "Arles",
+      "country": "France",
+      "lat": 43.68,
+      "lng": 4.63,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "toulouse",
+      "name": "Toulouse",
+      "country": "France",
+      "lat": 43.6,
+      "lng": 1.44,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "saint-malo",
+      "name": "Saint-Malo",
+      "country": "France",
+      "lat": 48.65,
+      "lng": -2.01,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "lille",
+      "name": "Lille",
+      "country": "France",
+      "lat": 50.63,
+      "lng": 3.06,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "avignon",
+      "name": "Avignon",
+      "country": "France",
+      "lat": 43.95,
+      "lng": 4.81,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "cannes",
+      "name": "Cannes",
+      "country": "France",
+      "lat": 43.55,
+      "lng": 7.01,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "bordeaux",
+      "name": "Bordeaux",
+      "country": "France",
+      "lat": 44.84,
+      "lng": -0.58,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "nantes",
+      "name": "Nantes",
+      "country": "France",
+      "lat": 47.22,
+      "lng": -1.55,
+      "type": "visit",
+      "photos": [],
+      "purposes": [
+        "Working group meeting"
+      ]
+    },
+    {
+      "id": "mont-saint-michel",
+      "name": "Mont Saint-Michel",
+      "country": "France",
+      "lat": 48.64,
+      "lng": -1.51,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "grenoble",
+      "name": "Grenoble",
+      "country": "France",
+      "lat": 45.19,
+      "lng": 5.72,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "salou",
+      "name": "Salou",
+      "country": "Spain",
+      "lat": 41.08,
+      "lng": 1.14,
+      "type": "lived",
+      "photos": [],
+      "purposes": [
+        "Residence",
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "castellon",
+      "name": "Castellón",
+      "country": "Spain",
+      "lat": 39.99,
+      "lng": -0.05,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Invited talks",
+        "Working group meetings",
+        "Conferences",
+        "Project meetings",
+        "Research collaboration",
+        "Workshops"
+      ],
+      "listLabel": "Invited talk"
+    },
+    {
+      "id": "seville",
+      "name": "Seville",
+      "country": "Spain",
+      "lat": 37.39,
+      "lng": -5.98,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "malaga",
+      "name": "Málaga",
+      "country": "Spain",
+      "lat": 36.72,
+      "lng": -4.42,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "cordoba",
+      "name": "Córdoba",
+      "country": "Spain",
+      "lat": 37.88,
+      "lng": -4.78,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "bilbao",
+      "name": "Bilbao",
+      "country": "Spain",
+      "lat": 43.26,
+      "lng": -2.93,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "zaragoza",
+      "name": "Zaragoza",
+      "country": "Spain",
+      "lat": 41.65,
+      "lng": -0.89,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "vitoria-gasteiz",
+      "name": "Vitoria-Gasteiz",
+      "country": "Spain",
+      "lat": 42.85,
+      "lng": -2.67,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "sitges",
+      "name": "Sitges",
+      "country": "Spain",
+      "lat": 41.24,
+      "lng": 1.81,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "reus",
+      "name": "Reus",
+      "country": "Spain",
+      "lat": 41.16,
+      "lng": 1.11,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "cambrils",
+      "name": "Cambrils",
+      "country": "Spain",
+      "lat": 41.07,
+      "lng": 1.06,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "peniscola",
+      "name": "Peñíscola",
+      "country": "Spain",
+      "lat": 40.36,
+      "lng": 0.41,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "girona",
+      "name": "Girona",
+      "country": "Spain",
+      "lat": 41.98,
+      "lng": 2.82,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "pamplona",
+      "name": "Pamplona",
+      "country": "Spain",
+      "lat": 42.81,
+      "lng": -1.64,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "san-sebastian",
+      "name": "San Sebastián",
+      "country": "Spain",
+      "lat": 43.32,
+      "lng": -1.98,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "ronda",
+      "name": "Ronda",
+      "country": "Spain",
+      "lat": 36.74,
+      "lng": -5.17,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "cadiz",
+      "name": "Cádiz",
+      "country": "Spain",
+      "lat": 36.53,
+      "lng": -6.29,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "granada",
+      "name": "Granada",
+      "country": "Spain",
+      "lat": 37.18,
+      "lng": -3.6,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "madrid",
+      "name": "Madrid",
+      "country": "Spain",
+      "lat": 40.42,
+      "lng": -3.7,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conferences",
+        "Project meetings",
+        "Working group meetings",
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "philadelphia",
+      "name": "Philadelphia",
+      "country": "United States",
+      "lat": 39.95,
+      "lng": -75.17,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conference",
+        "Oral presentation"
+      ],
+      "listLabel": "Oral presentation"
+    },
+    {
+      "id": "washington-dc",
+      "name": "Washington DC",
+      "country": "United States",
+      "lat": 38.91,
+      "lng": -77.04,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "new-jersey",
+      "name": "New Jersey",
+      "country": "United States",
+      "lat": 40.22,
+      "lng": -74.76,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "country": "United States",
+      "lat": 40.71,
+      "lng": -74.01,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "country": "Germany",
+      "lat": 52.52,
+      "lng": 13.4,
+      "type": "visit",
+      "photos": [],
+      "purposes": [
+        "Project meeting"
+      ],
+      "title": "OHPERA project meeting",
+      "listLabel": "OHPERA project meeting"
+    },
+    {
+      "id": "munich",
+      "name": "Munich",
+      "country": "Germany",
+      "lat": 48.14,
+      "lng": 11.58,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "country": "Portugal",
+      "lat": 41.15,
+      "lng": -8.61,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "turin",
+      "name": "Turin",
+      "country": "Italy",
+      "lat": 45.07,
+      "lng": 7.69,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "geneva",
+      "name": "Geneva",
+      "country": "Switzerland",
+      "lat": 46.2,
+      "lng": 6.14,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conference"
+      ]
+    },
+    {
+      "id": "amsterdam",
+      "name": "Amsterdam",
+      "country": "Netherlands",
+      "lat": 52.37,
+      "lng": 4.9,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "brussels",
+      "name": "Brussels",
+      "country": "Belgium",
+      "lat": 50.85,
+      "lng": 4.35,
+      "type": "conference",
+      "photos": [],
+      "purposes": [
+        "Conference",
+        "Workshop",
+        "Training",
+        "Research collaboration"
+      ]
+    },
+    {
+      "id": "ghent",
+      "name": "Ghent",
+      "country": "Belgium",
+      "lat": 51.05,
+      "lng": 3.72,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "leuven",
+      "name": "Leuven",
+      "country": "Belgium",
+      "lat": 50.88,
+      "lng": 4.7,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "genk",
+      "name": "Genk",
+      "country": "Belgium",
+      "lat": 50.97,
+      "lng": 5.5,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "antwerp",
+      "name": "Antwerp",
+      "country": "Belgium",
+      "lat": 51.22,
+      "lng": 4.4,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "bruges",
+      "name": "Bruges",
+      "country": "Belgium",
+      "lat": 51.21,
+      "lng": 3.22,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "hasselt",
+      "name": "Hasselt",
+      "country": "Belgium",
+      "lat": 50.93,
+      "lng": 5.34,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "mechelen",
+      "name": "Mechelen",
+      "country": "Belgium",
+      "lat": 51.03,
+      "lng": 4.48,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    },
+    {
+      "id": "liege",
+      "name": "Liège",
+      "country": "Belgium",
+      "lat": 50.63,
+      "lng": 5.57,
+      "type": "personal",
+      "photos": [],
+      "purposes": [
+        "Personal travel"
+      ]
+    }
+  ]
+}

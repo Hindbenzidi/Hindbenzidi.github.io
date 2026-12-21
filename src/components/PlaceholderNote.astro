@@ -1,0 +1,32 @@
+---
+interface Props {
+  what: string;
+  note?: string;
+}
+const { what, note } = Astro.props;
+// Notes for Hind: shown on the local preview (npm run dev), left out of the published site.
+const show = import.meta.env.DEV;
+---
+{show && <div class="placeholder-note" role="note">
+  <p class="placeholder-label">Pending verification</p>
+  <p>{what}</p>
+  {note && <p class="placeholder-note-sub">{note}</p>}
+</div>}
+
+<style>
+  .placeholder-note {
+    border: 1px dashed var(--border-cool);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+  .placeholder-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--space-2);
+  }
+  .placeholder-note-sub { font-size: 0.85rem; margin-top: var(--space-2); }
+</style>

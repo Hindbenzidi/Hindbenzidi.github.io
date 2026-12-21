@@ -1,0 +1,65 @@
+---
+import data from '../../data/projects.json';
+import ProjectDialog from './ProjectDialog.astro';
+
+const featured = data.funded.find((p) => p.featured)!;
+const others = data.funded.filter((p) => !p.featured);
+---
+<section class="pj-section" aria-labelledby="pj-funded">
+  <div class="pj-section-head">
+    <p class="pj-kicker">01</p>
+    <h2 id="pj-funded">Funded Research &amp; Collaborations</h2>
+    <p>Competitive projects in which I hold a formal role.</p>
+  </div>
+
+  <article class="pj-feature pj-reveal">
+    <button class="pj-visual" data-open={featured.id} aria-label={`Open ${featured.acronym} details`}>
+      <img class="img-light" src={featured.image} alt="" loading="lazy" /><img class="img-dark" src={featured.image.replace('.webp', '-dark.webp')} alt="" loading="lazy" />
+    </button>
+    <div class="pj-feature-body">
+      <p class="pj-badge">Featured · {featured.role}</p>
+      <h3 class="pj-acronym">{featured.acronym}</h3>
+      <p class="pj-tagline">{featured.tagline}</p>
+      <p class="pj-meta">{featured.funding} · {featured.period} · with {featured.partners.join(' & ')}</p>
+      <ul class="pj-points">{featured.responsibilities.slice(0, 3).map((r) => <li>{r}</li>)}</ul>
+      <div class="pj-foot">
+        <button class="pj-open" data-open={featured.id}>Open project →</button>
+      </div>
+    </div>
+  </article>
+
+  <div class="pj-pair">
+    {others.map((p) => (
+      <article class="pj-card pj-reveal">
+        <button class="pj-visual" data-open={p.id} aria-label={`Open ${p.acronym} details`}>
+          <img class="img-light" src={p.image} alt="" loading="lazy" /><img class="img-dark" src={p.image.replace('.webp', '-dark.webp')} alt="" loading="lazy" />
+        </button>
+        <p class="pj-badge">{p.role}</p>
+        <h3 class="pj-acronym">{p.acronym}</h3>
+        <p class="pj-tagline">{p.tagline}</p>
+        <p class="pj-meta">{p.funding.split(' · ')[0]} · {p.period}</p>
+        <div class="pj-foot">
+          <button class="pj-open" data-open={p.id}>Details →</button>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  {data.funded.map((p) => <ProjectDialog p={p} />)}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((b) =>
+    b.addEventListener('click', () =>
+      (document.getElementById(`pj-${b.dataset.open}`) as HTMLDialogElement | null)?.showModal()));
+  document.querySelectorAll<HTMLDialogElement>('.pj-dialog').forEach((d) =>
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+  const items = document.querySelectorAll('.pj-reveal');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    items.forEach((el) => { el.classList.add('pj-hidden'); io.observe(el); });
+    setTimeout(() => items.forEach((el) => el.classList.add('is-in')), 1500);
+  }
+</script>

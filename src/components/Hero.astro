@@ -1,0 +1,104 @@
+---
+import { profile } from '../data/content';
+---
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container hero-inner">
+  <div class="hero-copy">
+    <p class="kicker">{profile.role}</p>
+    <h1 id="hero-heading">{profile.name}</h1>
+    <p class="thesis">From <em>atomic structure</em> to <em>observable spectra</em> to <em>functional materials</em> — the thread I work along.</p>
+    <p class="intro">{profile.intro}</p>
+    <a class="hero-link" href="#research">Research directions →</a>
+  </div>
+  <figure class="hero-visual">
+    <video class="hero-video" src="/videos/wo4-delamination.mp4" poster="/images/wo4-delamination-poster.webp"
+      autoplay muted loop playsinline preload="metadata" width="1280" height="718"
+      aria-label="Simulation: WO₄ units leaving the surface of cobalt tungstate in water"></video>
+    <figcaption class="hero-caption">WO₄ delamination from cobalt tungstate · Movie S1, <a href="https://doi.org/10.1126/science.adk9849" target="_blank" rel="noopener"><em>Science</em> 2024</a></figcaption>
+  </figure>
+  </div>
+</section>
+
+<script>
+  // Respect reduced motion: show the still frame instead of playing the movie.
+  const v = document.querySelector<HTMLVideoElement>('.hero-video');
+  if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+</script>
+
+<style>
+  .hero {
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-cool);
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+    line-height: 1.05;
+  }
+  .thesis {
+    margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    font-style: italic;
+    color: var(--teal-deep);
+    max-width: 32rem;
+    line-height: 1.45;
+  }
+  .intro {
+    margin-top: 1rem;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 32rem;
+  }
+  .hero-link {
+    display: inline-block;
+    margin-top: 1.75rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 4px;
+  }
+  .hero-link:hover { color: var(--accent-strong); border-color: var(--accent-strong); text-decoration: none; }
+  .hero-visual {
+    margin: 0;
+    border: 1px solid var(--border-cool);
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .hero-video { width: 100%; height: auto; aspect-ratio: 1280 / 718; object-fit: cover; display: block; }
+  .hero-caption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .hero-caption {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border-cool);
+    background: var(--surface-2);
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>

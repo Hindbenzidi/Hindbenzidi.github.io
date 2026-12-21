@@ -1,0 +1,81 @@
+---
+/* Full details of one funded project, in a native <dialog>.
+   Missing facts show as "Pending" on the local preview (npm run dev) and are left out of the published site. */
+import { publications } from '../../data/content';
+
+const { p } = Astro.props;
+const dev = import.meta.env.DEV;
+const papers = (p.publications ?? [])
+  .map((doi: string) => publications.find((x) => x.doi === doi))
+  .filter(Boolean);
+const rows = [
+  ['Funding programme', p.funding],
+  ['Duration', p.period],
+  ['Partners', p.partners?.length ? p.partners.join(' · ') : null],
+  ['Principal investigator', p.pi ?? null],
+  ['Status', p.status ?? null],
+].filter(([, v]) => v || dev);
+const links = [
+  ...p.software.filter((s: any) => s.url || dev),
+  ...(p.website || dev ? [{ label: 'Official website', url: p.website }] : []),
+];
+---
+<dialog class="pj-dialog" id={`pj-${p.id}`} aria-labelledby={`pj-${p.id}-title`}>
+  <div class="pj-dialog-inner">
+    <header class="pj-dialog-head">
+      <div>
+        <p class="pj-role">{p.role}</p>
+        <h2 id={`pj-${p.id}-title`}>{p.acronym}</h2>
+        {(p.name || dev) && <p class="pj-name">{p.name ?? (dev && <span class="pj-pending">Full project name pending</span>)}</p>}
+      </div>
+      <form method="dialog"><button class="pj-close" aria-label="Close">×</button></form>
+    </header>
+
+    <dl class="pj-facts">
+      {rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v ?? (dev && <span class="pj-pending">Pending</span>)}</dd></div>))}
+    </dl>
+
+    {(p.challenge || dev) && <section><h3>Scientific challenge</h3><p>{p.challenge ?? (dev && <span class="pj-pending">Pending</span>)}</p></section>}
+    {(p.objectives || dev) && <section><h3>Objectives</h3><p>{p.objectives ?? (dev && <span class="pj-pending">Pending</span>)}</p></section>}
+
+    <section>
+      <h3>My role · {p.role}</h3>
+      <ul>{p.responsibilities.map((r: string) => <li>{r}</li>)}</ul>
+    </section>
+
+    <section>
+      <h3>Computational methods</h3>
+      <p class="pj-chips">{p.methods.map((m: string) => <span>{m}</span>)}</p>
+    </section>
+
+    {(p.outcomes || dev) && (
+      <section>
+        <h3>Contributions and outcomes</h3>
+        {p.outcomes ? <ul>{p.outcomes.map((o: string) => <li>{o}</li>)}</ul> : <p>{(dev && <span class="pj-pending">Pending</span>)}</p>}
+      </section>
+    )}
+
+    {(papers.length > 0 || dev) && (
+      <section>
+        <h3>Related publications</h3>
+        {papers.length
+          ? <ul class="pj-papers">{papers.map((x: any) => (
+              <li><a href={`https://doi.org/${x.doi}`} target="_blank" rel="noopener">{x.title}</a> <em>{x.journal}, {x.year}</em></li>
+            ))}</ul>
+          : <p>{(dev && <span class="pj-pending">Pending</span>)}</p>}
+      </section>
+    )}
+
+    {links.length > 0 && (
+      <section class="pj-links">
+        <h3>Software and website</h3>
+        <p>
+          {links.map((s: any) => s.url
+            ? <a href={s.url} target="_blank" rel="noopener">{s.label} ↗</a>
+            : <span>{s.label} {(dev && <span class="pj-pending">(link pending)</span>)}</span>)}
+        </p>
+      </section>
+    )}
+
+  </div>
+</dialog>
