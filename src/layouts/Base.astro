@@ -19,5 +19,8 @@ const { title = 'Hind Benzidi — Computational Materials Scientist', descriptio
   </head>
   <body>
     <slot />
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f0f236d7867a4ab6a68656618b5c404b"}'></script>
+    )}
   </body>
 </html>
